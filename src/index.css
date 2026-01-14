@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --font-serif: "Playfair Display", serif;
+    --font-sans: "Inter", sans-serif;
+
+    --color-cream: #FDFCF8;
+    --color-charcoal: #1A1A1A;
+    --color-gold-muted: #D4AF37;
+    --color-earth-deep: #4A3728;
+    --color-sage: #4F5D48;
+    --color-orange-burnt: #C05621;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--color-cream);
+        color: var(--color-charcoal);
+    }
+
+    body {
+        @apply font-sans;
+        -webkit-font-smoothing: antialiased;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Grain Texture Overlay */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        mix-blend-mode: multiply;
+    }
+
+    /* Warm Sun Glow (Top Left) */
+    body::after {
+        content: "";
+        position: fixed;
+        top: -20%;
+        left: -10%;
+        width: 80vw;
+        height: 80vw;
+        background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(253, 252, 248, 0) 70%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-serif;
+    }
+}
+
+/* Using standard utility classes in components or standard CSS to avoid @apply issues with responsive prefixes */
+.section-padding {
+    @apply py-16 px-6 max-w-7xl mx-auto;
+}
+
+@media (min-width: 768px) {
+    .section-padding {
+        @apply py-24 px-12;
+    }
+}
+
+.premium-divider {
+    @apply w-12 h-[1px] my-6;
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.6) 0%, rgba(26, 26, 26, 0.1) 100%);
+}
+
+.text-balance {
+    text-wrap: balance;
+}
+
+/* Subtle Kolam / Mandala Pattern Background */
+.bg-kolam-pattern {
+    background-image:
+        radial-gradient(var(--color-gold-muted) 0.5px, transparent 0.5px),
+        radial-gradient(var(--color-gold-muted) 0.5px, transparent 0.5px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    opacity: 1;
+    /* Extremely subtle */
+}
+
+/* Toran Border (Top) */
+.festival-border-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-earth-deep) 0%, var(--color-orange-burnt) 20%, var(--color-gold-muted) 50%, var(--color-orange-burnt) 80%, var(--color-earth-deep) 100%);
+    z-index: 100;
+}
